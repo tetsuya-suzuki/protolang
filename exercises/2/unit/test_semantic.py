@@ -80,7 +80,7 @@ class SemanticTests(unittest.TestCase):
 
     def test_06_if_without_else(self):
         """EX2-3_06 Analyze an if statement without else part"""
-        ast, reporter = self.analyze("function main() { if (1) { 1; } }")
+        ast, reporter = self.analyze("function main() { if (1) { 1; } return 0; }")
         self.assert_no_errors(reporter)
         stmt = self.main_body(ast).items[0]
         self.assertIsInstance(stmt, IfStatement)

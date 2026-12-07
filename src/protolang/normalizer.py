@@ -29,6 +29,14 @@ class ASTNormalizer(ASTTransformer):
             self._normalize_tail_Block(node.else_stmt)
         elif node.else_stmt and isinstance(node.else_stmt, IfStatement):
             self._normalize_tail_IfStatement(node.else_stmt)
+        elif node.else_stmt is None:
+            node.else_stmt = Block(
+                span=node.span,
+                items=[
+                    ReturnStatement(span=node.span, expr=None)
+                ],
+            )
+            self.changed = True
         return node
 
     def _normalize_tail_Block(self, node: Block) -> None:
@@ -48,14 +56,6 @@ class ASTNormalizer(ASTTransformer):
         if items and isinstance(items[-1], IfStatement):
             trailing_if_stmt = items[-1]
             self._normalize_tail_IfStatement(trailing_if_stmt)
-
-            if trailing_if_stmt.else_stmt is not None:
-                return
-
-            # The false path of an if without else still reaches
-            # the end of the function.
-            items.append(ReturnStatement(span=node.span, expr=None))
-            self.changed = True
             return
 
         if items and isinstance(items[-1], Block):
