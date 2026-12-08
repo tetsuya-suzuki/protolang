@@ -458,7 +458,7 @@ class Parser:
             return None
 
         # TODO: EX2-2 Extending the Parser (1)
-        # Add parsing for modulus operator (%) at the term level of the expression grammar.
+        # Add parsing for modulo operator (%) at the term level of the expression grammar.
         while self.next_token.kind in (TokenKind.STAR, TokenKind.SLASH):
             op = self.next_token.kind
             self.update_next_token()

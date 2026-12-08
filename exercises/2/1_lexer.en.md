@@ -8,7 +8,7 @@ Implement the lexical-analysis features among the extensions defined in the [Pro
 
 Implement the following features:
 
-- Remainder operation
+- Modulo operation
 - do-while statement
 - repeat-until statement
 - Logical operators
