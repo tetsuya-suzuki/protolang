@@ -6,7 +6,7 @@
 
 Implement the following syntax extensions defined in the [Proto Language Extension Specification](0_extension_spec.en.md) in the parser.
 
-- Remainder operation
+- Modulo operation
 - do-while statement
 - repeat-until statement
 - Omission of `else`
