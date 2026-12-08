@@ -8,7 +8,7 @@
 - *B*, *B_1*, ..., *B_n* are AST subtrees of type `Block`.
 - *a* and *b* are integer values, and the AST nodes representing them are written as `Number(`*a*`)` and `Number(`*b*`)`, respectively.
 
-## Adding the Remainder Operation
+## Adding the Modulo Operation
 
 - Lexical analysis
   - Recognize the string `%` as the constant `TokenKind.PERCENT`.

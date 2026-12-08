@@ -24,7 +24,7 @@ Implement the new virtual machine instructions defined in the [Proto Language Ex
 
 Implement code generation for the following features defined in the [Proto Language Extension Specification](0_extension_spec.en.md).
 
-- Remainder operation
+- Modulo operation
 - do-while statement
 - repeat-until statement
 - Omission of `else`
