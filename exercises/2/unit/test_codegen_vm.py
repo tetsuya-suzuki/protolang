@@ -87,10 +87,10 @@ class CodeGenVMTests(unittest.TestCase):
 
     def test_16_if_statement_without_else_part(self):
         """EX2-3_16 Evaluate an if statement without else part"""
-        source = "function main() { if (0) { 1; } }"
+        source = "function main() { var a=10; if (0) { a=20; } return a; }"
         vm = self.run_program(source)
         actual = vm.stack[vm.sp - 1]
-        expected = 0
+        expected = 10
         self.assertEqual(
             actual,
             expected,
@@ -106,33 +106,33 @@ class CodeGenVMTests(unittest.TestCase):
         self.assertEqual(actual, expected, msg="Cannot evaluate logical NOT correctly.")
 
     def test_18_land_operator_0(self):
-        """EX2-3_18 Evaluate an expression with logical AND '0 && 1'"""
-        source = "function main() { 0 && 1; }"
+        """EX2-3_18 Verify short-circuit evaluation of logical AND with a false left operand."""
+        source = "function main() { var a=10; (a=0) && (a=20); return a; }"
         vm = self.run_program(source)
         actual = vm.stack[vm.sp - 1]
         expected = 0
-        self.assertEqual(actual, expected, msg="Cannot evaluate logical AND correctly.")
+        self.assertEqual(actual, expected, msg="Cannot perform short-circuit evaluation of logical AND correctly.")
 
     def test_19_land_operator_1(self):
-        """EX2-3_19 Evaluate an expression with logical AND '1 && 1'"""
-        source = "function main() { 1 && 1; }"
+        """EX2-3_19 Evaluate an expression with logical AND '(a=2) && (a=3)'"""
+        source = "function main() { var a=10; var b=(a=2) && (a=3); return a+b; }"
         vm = self.run_program(source)
         actual = vm.stack[vm.sp - 1]
-        expected = 1
+        expected = 4
         self.assertEqual(actual, expected, msg="Cannot evaluate logical AND correctly.")
 
     def test_20_lor_operator_0(self):
-        """EX2-3_20 Evaluate an expression with logical OR '0 || 0'"""
-        source = "function main() { 0 || 0; }"
-        vm = self.run_program(source)
-        actual = vm.stack[vm.sp - 1]
-        expected = 0
-        self.assertEqual(actual, expected, msg="Cannot evaluate logical OR correctly.")
-
-    def test_21_lor_operator_1(self):
-        """EX2-3_21 Evaluate an expression with logical OR '0 || 1'"""
-        source = "function main() { 0 || 1; }"
+        """EX2-3_20 Verify short-circuit evaluation of logical OR with a true left operand."""
+        source = "function main() { var a=10; (a=1) || (a=20); return a; }"
         vm = self.run_program(source)
         actual = vm.stack[vm.sp - 1]
         expected = 1
+        self.assertEqual(actual, expected, msg="Cannot evaluate logical OR correctly.")
+
+    def test_21_lor_operator_1(self):
+        """EX2-3_21 Evaluate an expression with logical OR '(a=0) || (a=3)'"""
+        source = "function main() { var a=10; var b=(a=0) || (a=3); return a+b; }"
+        vm = self.run_program(source)
+        actual = vm.stack[vm.sp - 1]
+        expected = 4
         self.assertEqual(actual, expected, msg="Cannot evaluate logical OR correctly.")
