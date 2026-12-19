@@ -4,8 +4,8 @@
 
 ## 抽象構文木での記法
 
-- *E*, *E_1*, ..., *E_n* は `Expression` 型のAST部分木
-- *B*, *B_1*, ..., *B_n* は `Block` 型のAST部分木
+- *E*, *E1*, ..., *En* は `Expression` 型のAST部分木
+- *B*, *B1*, ..., *Bn* は `Block` 型のAST部分木
 - *a*, *b* は整数値とし、それらを表すASTノードをそれぞれ `Number(`*a*`)`, `Number(`*b*`)` と記す。
 
 ## 剰余演算の導入
@@ -26,8 +26,8 @@
   Term ::= Unary ( ("*" | "/" | "%") Unary )*
   ```
 
-- ASTノード `BinaryOp(op=PERCENT, left=`*E_1*`, right=`*E_2*`)` の意味解析
-  - *E_1*が整数型、かつ *E_2*が整数型, 式全体は整数型。
+- ASTノード `BinaryOp(op=PERCENT, left=E1, right=E2)` の意味解析
+  - *E1*が整数型、かつ *E2*が整数型, 式全体は整数型。
   - それ以外なら、型エラー。
 
 - 追加する仮想マシン命令
@@ -36,11 +36,11 @@
     2. スタックからpopした整数値を*a*とする。
     3. *a* % *b*の値（整数）をスタックにpushする。
 
-- ASTノード `BinaryOp(op=PERCENT, left=`*E_1*`, right=`*E_2*`)` の目的コード
+- ASTノード `BinaryOp(op=PERCENT, left=E1, right=E2)` の目的コード
 
 ```text
-   E_1の目的コード
-   E_2の目的コード
+   E1の目的コード
+   E2の目的コード
    IMOD
 ```
 
@@ -73,12 +73,12 @@
   DoWhileStatement ::= "do" Block "while" "(" Expression ")" ";"
   ```
 
-- ASTノード `DoWhileStatement(body=`*B*`, condition=`*E*`)`の意味解析
+- ASTノード `DoWhileStatement(body=B, condition=E)`の意味解析
   - *B* を意味解析する。
   - *E* を意味解析する。
   - *E* が整数型でなければ型エラー。
 
-- ASTノード `DoWhileStatement(body=`*B*`, condition=`*E*`)`の目的コード
+- ASTノード `DoWhileStatement(body=B, condition=E)`の目的コード
 
   ```text
   L1:
@@ -119,12 +119,12 @@
   RepeatUntilStatement ::= "repeat" Block "until" "(" Expression ")" ";"
   ```
 
-- ASTノード `RepeatUntilStatement(body=`*B*`, condition=`*E*`)`の意味解析
+- ASTノード `RepeatUntilStatement(body=B, condition=E)`の意味解析
   - *B* を意味解析する。
   - *E* を意味解析する。
   - *E* が整数型でなければ型エラー。
 
-- ASTノード `RepeatUntilStatement(body=`*B*`, condition=`*E*`)`の目的コード
+- ASTノード `RepeatUntilStatement(body=B, condition=E)`の目的コード
 
   ```text
   L1:
@@ -149,13 +149,13 @@
   IfStatement ::= "if" "(" Expression ")" Block ("else" (Block | IfStatement))?
   ```
 
-- ASTノード`IfStatement(condition=`*E*`, then_stmt=`*B1*`, else_stmt=`*B2*`)`の意味解析
+- ASTノード`IfStatement(condition=E, then_stmt=B1, else_stmt=B2)`の意味解析
   - *E*を意味解析する。
   - *E*が整数型でなければ型エラー。
   - *B1*を意味解析する。
   - *B2*が`None`でなければ、*B2*を意味解析する。
 
-- ASTノード`IfStatement(condition=`*E*`, then_stmt=`*B1*`, else_stmt=None)`の目的コード
+- ASTノード`IfStatement(condition=E, then_stmt=B1, else_stmt=None)`の目的コード
 
   ```text
       Eの目的コード
@@ -164,7 +164,7 @@
   L1:
   ```
 
-- ASTノード `IfStatement(condition=`*E*`, then_stmt=`*B1*`, else_stmt=`*B2*`)`の目的コード。ただし*B2*は`None`ではない。*B2*は`Block`ではなく`IfStatement`の場合もあるが、便宜上*B2*と表記する。
+- ASTノード `IfStatement(condition=E, then_stmt=B1, else_stmt=B2)`の目的コード。ただし*B2*は`None`ではない。*B2*は`Block`ではなく`IfStatement`の場合もあるが、便宜上*B2*と表記する。
 
   ```text
       Eの目的コード
@@ -205,7 +205,7 @@
           | Primary
   ```
 
-- ASTノード `UnaryOp(op=LNOT, expr=`*E*`)`の意味解析
+- ASTノード `UnaryOp(op=LNOT, expr=E)`の意味解析
   - *E*が整数型なら、式全体は整数型。
   - それ以外なら、型エラー。
 
@@ -214,59 +214,60 @@
     1. スタックからpopした整数値を*a*とする。
     2. *a*が0なら1をスタックにpushする。*a*が0以外なら0をpushする。
 
-- ASTノード `UnaryOp(op=LNOT, expr=`*E*`)`の目的コード
+- ASTノード `UnaryOp(op=LNOT, expr=E)`の目的コード
 
   ```text
       Eの目的コード
       INOT
   ```
 
-- ASTノード `LogicalAnd([`*E_1*`,` ... `,` *E_n*`])` の意味解析
-  - *E_1*, ..., *E_n* がすべて整数型なら、式全体は整数型。
+- ASTノード `LogicalAnd([E1, ..., En])` の意味解析
+  - *E1*, ..., *En* がすべて整数型なら、式全体は整数型。
   - それ以外なら、型エラー。
 
-- ASTノード `LogicalAnd([`*E_1*`,` ...`,` *E_n*`])`の目的コード
+- ASTノード `LogicalAnd([E1, ..., En])`の目的コード
 
   ```text
-      E_1の目的コード
-      JPZ L1
-      E_2の目的コード
-      JPZ L1
+      E1の目的コード
+      JPZ Lfalse
+      E2の目的コード
+      JPZ Lfalse
       ...
-      E_nの目的コード
-      JPZ L1
+      Enの目的コード
+      JPZ Lfalse
       IPUSH 1
-      JMP L2
-  L1: IPUSH 0
-  L2:
+      JMP Lend
+  Lfalse:
+      IPUSH 0
+  Lend:
   ```
 
-- ASTノード `LogicalOr([`*E_1*`,` ...`,` *E_n*`])` の意味解析
-  - *E_1*, ..., *E_n* がすべて整数型なら、式全体は整数型。
+- ASTノード `LogicalOr([E1, ..., En])` の意味解析
+  - *E1*, ..., *En* がすべて整数型なら、式全体は整数型。
   - それ以外なら、型エラー。
 
-- ASTノード `LogicalOr([`*E_1*`,` ...`,` *E_n*`])`の目的コード
+- ASTノード `LogicalOr([E1, ..., En])`の目的コード
 
   ```text
-      E_1の目的コード
+      E1の目的コード
       JPZ L1
-      IPUSH 1
-      JMP L_end
+      JMP Ltrue
   L1:
-      E_2の目的コード
+      E2の目的コード
       JPZ L2
-      IPUSH 1
-      JMP L_end
+      JMP Ltrue
   L2:
       ...
   Ln-1:
-      E_nの目的コード
+      Enの目的コード
       JPZ Ln
-      IPUSH 1
-      JMP L_end
+      JMP Ltrue
   Ln:
       IPUSH 0
-  L_end:
+      JMP Lend
+  Ltrue:
+      IPUSH 1
+  Lend:
   ```
 
 ## 最適化
@@ -276,47 +277,47 @@
 
 - 代数的簡約のAST変換規則
   - 二項演算子
-    - `BinaryOp(op=PLUS, left=Number(0), right=`*E*`)` → *E*
-    - `BinaryOp(op=PLUS, left=`*E*`, right=Number(0))` → *E*
-    - `BinaryOp(op=MINUS, left=Number(0), right=`*E*`)` → `UnaryOp(op=MINUS, expr=`*E*`)`
-    - `BinaryOp(op=MINUS, left=`*E*`, right=Number(0))` → *E*
-    - `BinaryOp(op=STAR, left=Number(1), right=`*E*`)` → *E*
-    - `BinaryOp(op=STAR, left=`*E*`, right=Number(1))` → *E*
-    - `BinaryOp(op=SLASH, left=`*E*`, right=Number(1))` → *E*
+    - `BinaryOp(op=PLUS, left=Number(0), right=E)` → `E`
+    - `BinaryOp(op=PLUS, left=E, right=Number(0))` → `E`
+    - `BinaryOp(op=MINUS, left=Number(0), right=E)` → `UnaryOp(op=MINUS, expr=E)`
+    - `BinaryOp(op=MINUS, left=E, right=Number(0))` → `E`
+    - `BinaryOp(op=STAR, left=Number(1), right=E)` → `E`
+    - `BinaryOp(op=STAR, left=E, right=Number(1))` → `E`
+    - `BinaryOp(op=SLASH, left=E, right=Number(1))` → `E`
   - 論理演算子
-    - `LogicalOr([`*E_1*`,` ...`, Number(0),` ...`, `*E_n*`])` → `LogicalOr([`*E_1*`, `...`, `*E_n*`])`
+    - `LogicalOr([E1, ..., Number(0), ..., En])` → `LogicalOr([E1, ..., En])`
       - `Number(0)`を削除する。
     - `LogicalOr([])` → `Number(0)`
-    - `LogicalAnd([`*E_1*`, `...`, Number(`*a*`), `...`, `*E_n*`])` → `LogicalAnd([`*E_1*`, `...`, `*E_n*`])`    (*a* ≠ 0)
-      - *a* ≠ 0のとき、`Number(`*a*`)`を削除する。
+    - `LogicalAnd([E1, ..., Number(a), ..., En])` → `LogicalAnd([E1, ..., En])`    (*a* ≠ 0)
+      - *a* ≠ 0のとき、`Number(a)`を削除する。
     - `LogicalAnd([])` → `Number(1)`
 
 - 定数畳み込みのAST変換規則
 
-  - `BinaryOp(op=PLUS, left=Number(`*a*`), right=Number(`*b*`))` → `Number(`*a* + *b*`)`
-  - `BinaryOp(op=MINUS, left=Number(`*a*`), right=Number(`*b*`))` → `Number(`*a* - *b*`)`
-  - `BinaryOp(op=STAR, left=Number(`*a*`), right=Number(`*b*`))` → `Number(`*a* * *b*`)`
-  - `BinaryOp(op=SLASH, left=Number(`*a*`), right=Number(`*b*`))` → `Number(`*a* // *b*`)`    (*b* ≠ 0)
-  - `BinaryOp(op=PERCENT, left=Number(`*a*`), right=Number(`*b*`))` → `Number(`*a* % *b*`)`    (*b* ≠ 0)
-  - `UnaryOp(op=MINUS, expr=Number(`*a*`))` → `Number(-`*a*`)`
+  - `BinaryOp(op=PLUS, left=Number(a), right=Number(b))` → `Number(a + b)`
+  - `BinaryOp(op=MINUS, left=Number(a), right=Number(b))` → `Number(a - b)`
+  - `BinaryOp(op=STAR, left=Number(a), right=Number(b))` → `Number(a * b)`
+  - `BinaryOp(op=SLASH, left=Number(a), right=Number(b))` → `Number(a // b)`    (*b* ≠ 0)
+  - `BinaryOp(op=PERCENT, left=Number(a), right=Number(b))` → `Number(a % b)`    (*b* ≠ 0)
+  - `UnaryOp(op=MINUS, expr=Number(a))` → `Number(-a)`
   - `UnaryOp(op=LNOT, expr=Number(0))` → `Number(1)`
-  - `UnaryOp(op=LNOT, expr=Number(`*a*`))` → `Number(0)`    (*a* ≠ 0)
+  - `UnaryOp(op=LNOT, expr=Number(a))` → `Number(0)`    (*a* ≠ 0)
 
 - 短絡評価を利用した簡約のAST変換規則
 
-  - `LogicalOr([`*E_1*`, `...`, Number(`*a*`), `...`, `*E_n*`])` → `LogicalOr([`*E_1*`, `...`, Number(`*a*`)])`    (*a* ≠ 0)
-    - *a* ≠ 0のとき、`Number(`*a*`)` より後ろのオペランドを削除する。
-  - `LogicalAnd([`*E_1*`, `...`, Number(0), `...`, `*E_n*`])` → `LogicalAnd([`*E_1*`, `...`, Number(0)])`
+  - `LogicalOr([E1, ..., Number(a), ..., En])` → `LogicalOr([E1, ..., Number(a)])`    (*a* ≠ 0)
+    - *a* ≠ 0のとき、`Number(a)` より後ろのオペランドを削除する。
+  - `LogicalAnd([E1, ..., Number(0), ..., En])` → `LogicalAnd([E1, ..., Number(0)])`
     - `Number(0)` より後ろのオペランドを削除する。
 
 - 末尾再帰最適化のAST変換規則
 
-  - `ReturnStatement( Call(func_name=f, args=[`*E_1*`, `*E_2*`, ..., `*E_n*`]) )` → `TailRecursiveCallStatement(args=[`*E_1*`, `*E_2*`, ..., `*E_n*`])` (`f` は現在変換中の関数)
+  - `ReturnStatement( Call(func_name=f, args=[E1, E2, ...,En]) )` → `TailRecursiveCallStatement(args=[E1, E2, ..., En])` (`f` は現在変換中の関数)
     - `TailRecursiveCallStatement` はProto言語には存在しない、最適化後のASTにのみ現れる内部ノードである。
 
 - 末尾再帰最適化のコード生成
 
-  関数`f`のAST部分木`TailRecursiveCallStatement(args=[`*E_1*`, `*E_2*`, `...`, `*E_n*`])`に対して、次のようなコードを生成する。
+  関数`f`のAST部分木`TailRecursiveCallStatement(args=[E1, E2, ..., En])`に対して、次のようなコードを生成する。
   ただし`func_start`は、関数`f`の局所変数領域を確保する`ALLOC`命令の直後を指すラベルとする。
 
   ```text
@@ -324,10 +325,10 @@
   func_start:
              ....
              POP           ; 直前の式文の評価結果を捨てる
-             E_nの目的コード
+             Enの目的コード
              ....
-             E_2の目的コード
-             E_1の目的コード
+             E2の目的コード
+             E1の目的コード
              STOREA 0
              STOREA 1
              ....
