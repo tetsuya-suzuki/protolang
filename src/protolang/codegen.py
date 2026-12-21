@@ -267,21 +267,14 @@ class CodeGenerator:
         self.patch(jump_if_zero_pos, end_addr)
 
     def emit_do_while_statement(self, stmt: DoWhileStatement) -> None:
-        begin_addr = self.current_address()
-        self.emit_statement(stmt.body)
-        self.emit_expression(stmt.condition)
-
-        jump_if_not_zero_pos = self.emit(OpCode.JPZ, 0)
-        self.emit(OpCode.JMP, begin_addr)
-
-        end_addr = self.current_address()
-        self.patch(jump_if_not_zero_pos, end_addr)
+        # TODO: EX2-3 Extending the Semantic Analyzer and Code Generator
+        # Emit code for a do-while statement.
+        pass
 
     def emit_repeat_until_statement(self, stmt: RepeatUntilStatement) -> None:
-        begin_addr = self.current_address()
-        self.emit_statement(stmt.body)
-        self.emit_expression(stmt.condition)
-        self.emit(OpCode.JPZ, begin_addr)
+        # TODO: EX2-3 Extend the Semantic Analyzer and Code Generator
+        # Emit code for a repeat-until statement.
+        pass
 
     def emit_return_statement(self, stmt: ReturnStatement) -> None:
         if self.current_function is None:
